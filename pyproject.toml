@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docparse-mcp"
+version = "1.0.0"
+description = "MCP server for DocParse API — parse PDFs, DOCX, and images for AI agents"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = ["mcp", "pdf", "docx", "ocr", "parse", "document", "ai", "agents"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Text Processing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Programming Language :: Python :: 3",
+]
+dependencies = [
+    "mcp>=1.0.0",
+    "httpx>=0.27.0",
+]
+
+[project.scripts]
+docparse-mcp = "docparse_mcp.server:main"
+
+[project.urls]
+Homepage = "https://rebaselabs.online"
+Repository = "https://github.com/rebaselabs-framework/docparse-mcp"
+Documentation = "https://doc-parse-api.rebaselabs.online"
+
+[tool.hatch.build.targets.wheel]
+packages = ["docparse_mcp"]
